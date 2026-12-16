@@ -1,0 +1,275 @@
+# Diagnostic pachet moduri 1.16.5
+# Pentru fiecare jar: capabilitati pe ItemStack, mixin-uri, referinte la Sophisticated Backpacks
+
+==============================================================================
+Butchersdelight Beta 1.16 1.1.2.jar
+  clase scanate: 268
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+DoggyTalents-1.16.5-2.1.15.jar
+  clase scanate: 269
+  AttachCapabilitiesEvent: nicio referinta
+  clase cu initCapabilities + provider/serializable (capabilitati pe item):
+      * doggytalents.common.item.TreatBagItem
+      * doggytalents.common.item.TreatBagItem$1
+
+==============================================================================
+GoodOlCurrency-Beta-0.0.1.jar
+  clase scanate: 33
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+Roleplay+_1.16.5_1.0.5.jar
+  clase scanate: 88
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+Waystones_1.16.5-7.6.4.jar
+  clase scanate: 130
+  AttachCapabilitiesEvent: nicio referinta
+  config mixin mixins.waystones.json (1 intrari):
+      - JigsawManagerAssemblerMixin
+
+==============================================================================
+[1.16.5] SecurityCraft v1.10.1.jar
+  clase scanate: 681
+  AttachCapabilitiesEvent: nicio referinta
+  clase cu initCapabilities + provider/serializable (capabilitati pe item):
+      * net.geforcemods.securitycraft.items.FakeLiquidBucketItem
+  config mixin securitycraft.mixins.json (25 intrari):
+      - camera.ChunkManagerMixin
+      - camera.EntityTrackerMixin
+      - camera.PlayerListMixin
+      - camera.ServerPlayerEntityMixin
+      - passcode.ServerPlayNetHandlerMixin
+      - passcode.TemplateMixin
+      - potion.BrewingStandContainerMixin
+      - reinforced.AbstractTrunkPlacerMixin
+      - reinforced.BubbleColumnBlockMixin
+      - reinforced.NoteBlockInstrumentMixin
+      - reinforced.SwordAndShearsItemMixin
+      - reinforced.TeleporterMixin
+      - reinforced.TreeFeatureMixin
+      - reinforced.WorldMixin
+      - reinforced.WritableAndWrittenBookItemMixin
+      - camera.ClientChunkProviderMixin
+      - camera.GameRendererMixin
+      - camera.MinecraftMixin
+      - camera.ViewFrustumMixin
+      - camera.WorldRendererMixin
+      - dev.GlDebugTextUtilsMixin
+      - f3.BetterF3TargetModuleMixin
+      - f3.DebugOverlayGuiMixin
+      - sri.ModelManagerMixin
+      - taser.BipedModelMixin
+
+==============================================================================
+biggerstacks-1.16.5-2026.02.24.jar
+  clase scanate: 593
+  AttachCapabilitiesEvent: nicio referinta
+  referinte la sophisticatedbackpacks:
+      > portb.biggerstacks.mixin.compat.sophisticatedbackpacks.BackpackContainerMixin
+      > portb.biggerstacks.mixin.compat.sophisticatedbackpacks.InventoryHandlerMixin
+      > portb.biggerstacks.mixin.compat.sophisticatedbackpacks.InventorySorterMixin
+  config mixin biggerstacks.mixins.json (32 intrari):
+      ! compat.sophisticatedbackpacks.BackpackContainerMixin
+      ! compat.sophisticatedbackpacks.InventoryHandlerMixin
+      ! compat.sophisticatedbackpacks.InventorySorterMixin
+      - compat.appliedenergistics2.IOBusPartMixin
+      - compat.cyclic.TileCableItemAccessor
+      - compat.cyclic.TileCableItemMixin
+      - compat.mekanism.TileEntityLogisticalSorterMixin
+      - compat.mekanism.TileEntityQIOFilterHandlerMixin
+      - compat.modularrouters.CompiledModuleMixin
+      - compat.modularrouters.ModularRouterBlockEntityMixin
+      - compat.modularrouters.ModularRoutersStackUpgradeMixin
+      - compat.prettypipes.ExtractionModuleItemAccessor
+      - compat.prettypipes.ExtractionModuleItemMixin
+      - compat.prettypipes.RetrievalModuleItemAccessor
+      - compat.prettypipes.RetrievalModuleItemMixin
+      - compat.refinedstorage.UpgradeItemHandlerMixin
+      - compat.sophisticatedbackpacks.BackpackContainerMixin
+      - compat.sophisticatedbackpacks.InventoryHandlerMixin
+      - compat.sophisticatedbackpacks.InventorySorterMixin
+      - compat.xnet.XNetCompat
+      - vanilla.ContainersMixin
+      - vanilla.FriendlyByteBufMixin
+      - vanilla.ItemPropertiesMixin
+      - vanilla.RepairContainerMixin
+      - vanilla.stacksize.ItemEntityMixin
+      - vanilla.stacksize.ItemMixin
+      - vanilla.stacksize.ItemStackAccessor
+      - vanilla.stacksize.ItemStackMixin
+      - vanilla.stacksize.ServerGamePacketListenerImplMixin
+      - client.CreateWorldScreenInvoker
+      - client.CreateWorldScreenMixin
+      - client.ItemRendererMixin
+      - client.WorldSelectionList$WorldListEntryInvoker
+      - client.WorldSelectionListMixin
+      - compat.appliedenergistics2.AEBaseScreenMixin
+
+==============================================================================
+carryon-1.16.5-1.15.6.24.jar
+  clase scanate: 55
+  AttachCapabilitiesEvent in clase:
+    - tschipp.carryon.common.capabilities.event.PositionCommonEvents
+    tipuri (din semnatura generica): net/minecraft/entity/Entity
+
+==============================================================================
+cfm-7.0.0pre22-1.16.3.jar
+  clase scanate: 151
+  AttachCapabilitiesEvent: nicio referinta
+  config mixin cfm.mixins.json (1 intrari):
+      - client.BlockMixin
+
+==============================================================================
+cgm-1.2.6-1.16.5.jar
+  clase scanate: 297
+  AttachCapabilitiesEvent: nicio referinta
+  config mixin cgm.mixins.json (8 intrari):
+      - common.EndPortalBlockMixin
+      - common.LivingEntityMixin
+      - common.PlayerListMixin
+      - common.SittingPhaseMixin
+      - client.GameRendererMixin
+      - client.MouseHelperMixin
+      - client.RenderTypeLookupMixin
+      - client.WorldRendererMixin
+
+==============================================================================
+cloth-config-4.17.132-forge.jar
+  clase scanate: 797
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+gravestone-1.16.5-1.0.7.jar
+  clase scanate: 90
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+jei-1.16.5-7.8.1.1018.jar
+  clase scanate: 439
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+obfuscate-0.6.3-1.16.5.jar
+  clase scanate: 72
+  AttachCapabilitiesEvent in clase:
+    - com.mrcrayfish.obfuscate.common.data.SyncedPlayerData
+    tipuri (din semnatura generica): net/minecraft/entity/Entity
+  config mixin obfuscate.mixins.json (8 intrari):
+      - client.HeadLayerMixin
+      - client.HeldItemLayerMixin
+      - client.ItemEntityRendererMixin
+      - client.ItemFrameRendererMixin
+      - client.ItemRendererMixin
+      - client.LivingRendererMixin
+      - client.OptifineLivingRendererMixin
+      - client.PlayerModelMixin
+
+==============================================================================
+sophisticatedbackpacks-1.16.5-3.15.20.755.jar
+  clase scanate: 574
+  AttachCapabilitiesEvent in clase:
+    - net.p3pp3rf1y.sophisticatedbackpacks.compat.curios.CuriosCompat
+    - net.p3pp3rf1y.sophisticatedbackpacks.compat.curios.CuriosCompat$1
+    tipuri (din semnatura generica): net/minecraft/item/ItemStack
+  >>> clase cu AttachCapabilitiesEvent + ItemStack (posibil capabilitati pe stack-uri de item):
+      * net.p3pp3rf1y.sophisticatedbackpacks.compat.curios.CuriosCompat
+  clase cu initCapabilities + provider/serializable (capabilitati pe item):
+      * net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackItem
+      * net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackItem$1
+  referinte la sophisticatedbackpacks:
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Client
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$AutoCookingUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$BackpackConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$BatteryUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$CookingUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$DisallowedItems
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$EnabledItems
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$EntityBackpackAdditionsConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$FilteredUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$FilteredUpgradeConfigBase
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$InceptionUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$MagnetUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$NerfsConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$PumpUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$StackUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$TankUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$ToolSwapperUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.Config$Common$XpPumpUpgradeConfig
+      > net.p3pp3rf1y.sophisticatedbackpacks.SBItemGroup
+      > net.p3pp3rf1y.sophisticatedbackpacks.SophisticatedBackpacks
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.CapabilityBackpackWrapper
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.CapabilityBackpackWrapper$NoopStorage
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IAttackEntityResponseUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IBackpackFluidHandler
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IBackpackUpgradeItem
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IBackpackWrapper
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IBlockClickResponseUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IBlockToolSwapUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IEnergyStorageUpgradeWrapper
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IEntityToolSwapUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IFluidHandlerWrapperUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IIOFilterUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IInsertResponseUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IInventoryWrapperUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IItemHandlerInteractionUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IOverflowResponseUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IPickupResponseUpgrade
+      > net.p3pp3rf1y.sophisticatedbackpacks.api.IRenderedBatteryUpgrade
+
+==============================================================================
+supertools-1.16.5-4.5.jar
+  clase scanate: 13
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+u_team_core-forge-1.16.5-3.2.1.378.jar
+  clase scanate: 204
+  AttachCapabilitiesEvent: nicio referinta
+  clase cu initCapabilities + provider/serializable (capabilitati pe item):
+      * info.u_team.u_team_core.item.UBucketItem
+
+==============================================================================
+vehicle-mod-0.45.2-1.16.3.jar
+  clase scanate: 300
+  AttachCapabilitiesEvent in clase:
+    - com.mrcrayfish.vehicle.common.entity.HeldVehicleDataHandler
+    tipuri (din semnatura generica): net/minecraft/entity/Entity
+
+==============================================================================
+voicechat-forge-1.16.5-2.6.28.jar
+  clase scanate: 690
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+xaerolib-forge-1.16.5-1.7.3.jar
+  clase scanate: 361
+  AttachCapabilitiesEvent: nicio referinta
+  config mixin xaerolib.forge.mixins.json (1 intrari):
+      - MixinPlayerListForge
+  config mixin xaerolib.mixins.json (6 intrari):
+      - MixinPlayerList
+      - MixinServerPlayer
+      - MixinAbstractButton
+      - MixinClientLevel
+      - MixinClientPacketListener
+      - MixinRenderTypeAccessor
+
+==============================================================================
+xaerominimap-forge-1.16.5-26.6.0.jar
+  clase scanate: 682
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+xlfoodmod-1.16.4-1.2.0.jar
+  clase scanate: 39
+  AttachCapabilitiesEvent: nicio referinta
+
+==============================================================================
+# REZUMAT: moduri cu clasa ce refera AttachCapabilitiesEvent + ItemStack
+  * sophisticatedbackpacks-1.16.5-3.15.20.755.jar -> net.p3pp3rf1y.sophisticatedbackpacks.compat.curios.CuriosCompat
