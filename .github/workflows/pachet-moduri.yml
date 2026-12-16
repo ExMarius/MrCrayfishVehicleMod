@@ -30,6 +30,29 @@ jobs:
           (cd modpack-1.16.5 && zip -r ../pachet-moduri-1.16.5.zip mods > /dev/null)
           ls -lh pachet-moduri-1.16.5.zip
 
+      - name: Scriu manifestul (nume, octeti, sha1)
+        run: |
+          set -euo pipefail
+          cd modpack-1.16.5/mods
+          {
+            echo "# Manifest pachet moduri 1.16.5 (generat automat)"
+            for f in *.jar; do
+              printf '%s | %s B | %s\n' "$f" "$(stat -c%s "$f")" "$(sha1sum "$f" | cut -d' ' -f1)"
+            done
+          } > ../MANIFEST.txt
+          cat ../MANIFEST.txt
+
+      - name: Salvez manifestul in repo
+        run: |
+          set +e
+          git config user.name "arena-bot"
+          git config user.email "bot@arena.local"
+          git add -f modpack-1.16.5/MANIFEST.txt
+          git commit -m "Manifest pachet moduri 1.16.5 (automat)" || true
+          git pull --rebase -q || true
+          git push || true
+          exit 0
+
       - name: Public in release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
