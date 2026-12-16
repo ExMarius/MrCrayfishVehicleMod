@@ -37,6 +37,8 @@ Waystones_1.16.5-7.6.4.jar
   AttachCapabilitiesEvent: nicio referinta
   clase cu initCapabilities + provider/serializable (capabilitati pe item):
       * net.geforcemods.securitycraft.items.FakeLiquidBucketItem
+  clase cu getShareTag (modifica ce NBT se trimite clientului):
+      - net.geforcemods.securitycraft.misc.PartialNBTIngredient
   config mixin securitycraft.mixins.json (25 intrari):
       - camera.ChunkManagerMixin
       - camera.EntityTrackerMixin
@@ -115,6 +117,8 @@ carryon-1.16.5-1.15.6.24.jar
   AttachCapabilitiesEvent in clase:
     - tschipp.carryon.common.capabilities.event.PositionCommonEvents
     tipuri (din semnatura generica): net/minecraft/entity/Entity
+  clase care implementeaza ICapabilitySerializable (capabilitati care SE SALVEAZA in NBT/ForgeCaps):
+      * tschipp.carryon.common.capabilities.PositionProvider
 
 ==============================================================================
 cfm-7.0.0pre22-1.16.3.jar
@@ -158,6 +162,8 @@ obfuscate-0.6.3-1.16.5.jar
   AttachCapabilitiesEvent in clase:
     - com.mrcrayfish.obfuscate.common.data.SyncedPlayerData
     tipuri (din semnatura generica): net/minecraft/entity/Entity
+  clase care implementeaza ICapabilitySerializable (capabilitati care SE SALVEAZA in NBT/ForgeCaps):
+      * com.mrcrayfish.obfuscate.common.data.SyncedPlayerData$Provider
   config mixin obfuscate.mixins.json (8 intrari):
       - client.HeadLayerMixin
       - client.HeldItemLayerMixin
@@ -221,6 +227,11 @@ sophisticatedbackpacks-1.16.5-3.15.20.755.jar
       > net.p3pp3rf1y.sophisticatedbackpacks.api.IOverflowResponseUpgrade
       > net.p3pp3rf1y.sophisticatedbackpacks.api.IPickupResponseUpgrade
       > net.p3pp3rf1y.sophisticatedbackpacks.api.IRenderedBatteryUpgrade
+  clase care asculta evenimente de item aruncat/ridicat:
+      - net.p3pp3rf1y.sophisticatedbackpacks.common.CommonProxy
+  clase cu getShareTag (modifica ce NBT se trimite clientului):
+      - net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackTileEntity
+      - net.p3pp3rf1y.sophisticatedbackpacks.network.PacketHelper
 
 ==============================================================================
 supertools-1.16.5-4.5.jar
@@ -240,6 +251,8 @@ vehicle-mod-0.45.2-1.16.3.jar
   AttachCapabilitiesEvent in clase:
     - com.mrcrayfish.vehicle.common.entity.HeldVehicleDataHandler
     tipuri (din semnatura generica): net/minecraft/entity/Entity
+  clase care implementeaza ICapabilitySerializable (capabilitati care SE SALVEAZA in NBT/ForgeCaps):
+      * com.mrcrayfish.vehicle.common.entity.HeldVehicleDataHandler$Provider
 
 ==============================================================================
 voicechat-forge-1.16.5-2.6.28.jar
@@ -271,5 +284,17 @@ xlfoodmod-1.16.4-1.2.0.jar
   AttachCapabilitiesEvent: nicio referinta
 
 ==============================================================================
-# REZUMAT: moduri cu clasa ce refera AttachCapabilitiesEvent + ItemStack
+# REZUMAT 1: moduri cu clasa ce refera AttachCapabilitiesEvent + ItemStack
   * sophisticatedbackpacks-1.16.5-3.15.20.755.jar -> net.p3pp3rf1y.sophisticatedbackpacks.compat.curios.CuriosCompat
+
+# REZUMAT 2: moduri cu capabilitati SERIALIZABILE pe itemi (ICapabilitySerializable / ForgeCaps)
+  * carryon-1.16.5-1.15.6.24.jar
+      ICapabilitySerializable: tschipp.carryon.common.capabilities.PositionProvider
+  * obfuscate-0.6.3-1.16.5.jar
+      ICapabilitySerializable: com.mrcrayfish.obfuscate.common.data.SyncedPlayerData$Provider
+  * vehicle-mod-0.45.2-1.16.3.jar
+      ICapabilitySerializable: com.mrcrayfish.vehicle.common.entity.HeldVehicleDataHandler$Provider
+
+# REZUMAT 3: moduri care ating iteme cazute (ItemEntity) sau evenimente de pickup
+  * sophisticatedbackpacks-1.16.5-3.15.20.755.jar
+      pickup event: net.p3pp3rf1y.sophisticatedbackpacks.common.CommonProxy
