@@ -1,0 +1,46 @@
+name: Pachet moduri 1.16.5 (folder cu jar-uri)
+
+# Descarca cele 22 de moduri din modpack-1.16.5/moduri.txt si le pune intr-un
+# release (pachet-moduri-1.16.5): pachet-moduri-1.16.5.zip + instaleaza-moduri.bat
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "modpack-1.16.5/**"
+      - ".github/workflows/pachet-moduri.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descarc modurile
+        run: python3 modpack-1.16.5/descarca.py modpack-1.16.5/moduri.txt modpack-1.16.5/mods
+
+      - name: Fac arhiva
+        run: |
+          set -euo pipefail
+          ls -la modpack-1.16.5/mods
+          (cd modpack-1.16.5 && zip -r ../pachet-moduri-1.16.5.zip mods > /dev/null)
+          ls -lh pachet-moduri-1.16.5.zip
+
+      - name: Public in release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG=pachet-moduri-1.16.5
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Pachet moduri 1.16.5 (Forge)" --notes "Folderul cu modurile din capturi. Ruleaza instaleaza-moduri.bat pe Windows."
+          gh release upload "$TAG" pachet-moduri-1.16.5.zip modpack-1.16.5/instaleaza-moduri.bat --clobber
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pachet-moduri-1.16.5
+          path: pachet-moduri-1.16.5.zip

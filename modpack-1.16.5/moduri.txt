@@ -1,0 +1,27 @@
+# Pachetul de moduri 1.16.5 (Forge) — lista exactă din capturile de ecran (23 fișiere .jar)
+# Format: nume_fisier | url
+# Fișierele nu se țin în Git (licențe); le aduce workflow-ul pachet-moduri.yml.
+
+[1.16.5] SecurityCraft v1.10.1.jar | https://edge.forgecdn.net/files/7148/553/%5B1.16.5%5D%20SecurityCraft%20v1.10.1.jar
+biggerstacks-1.16.5-2026.02.24.jar | https://cdn.modrinth.com/data/hcK0pdrI/versions/wvzz0Cf2/biggerstacks-1.16.5-2026.02.24.jar
+Butchersdelight Beta 1.16 1.1.2.jar | https://cdn.modrinth.com/data/B0xSlae0/versions/DItEePTw/Butchersdelight%20Beta%201.16%201.1.2.jar
+carryon-1.16.5-1.15.6.24.jar | https://cdn.modrinth.com/data/joEfVgkn/versions/LwNYnVxa/carryon-1.16.5-1.15.6.24.jar
+cfm-7.0.0pre22-1.16.3.jar | https://edge.forgecdn.net/files/3346/467/cfm-7.0.0pre22-1.16.3.jar
+cgm-1.2.6-1.16.5.jar | https://edge.forgecdn.net/files/3830/458/cgm-1.2.6-1.16.5.jar
+cloth-config-4.17.132-forge.jar | https://edge.forgecdn.net/files/5729/83/cloth-config-4.17.132-forge.jar
+DoggyTalents-1.16.5-2.1.15.jar | https://edge.forgecdn.net/files/3547/942/DoggyTalents-1.16.5-2.1.15.jar
+GoodOlCurrency-Beta-0.0.1.jar | https://edge.forgecdn.net/files/3551/312/GoodOlCurrency-Beta-0.0.1.jar
+gravestone-1.16.5-1.0.7.jar | https://edge.forgecdn.net/files/3447/911/gravestone-1.16.5-1.0.7.jar
+jei-1.16.5-7.8.1.1018.jar | https://cdn.modrinth.com/data/u6dRKJwZ/versions/DM1ByGMA/jei-1.16.5-7.8.1.1018.jar
+obfuscate-0.6.3-1.16.5.jar | https://edge.forgecdn.net/files/3740/120/obfuscate-0.6.3-1.16.5.jar
+Roleplay+_1.16.5_1.0.5.jar | https://edge.forgecdn.net/files/3650/812/Roleplay%2B_1.16.5_1.0.5.jar
+sophisticatedbackpacks-1.16.5-3.15.20.755.jar | https://cdn.modrinth.com/data/TyCTlI4b/versions/aplfC9U1/sophisticatedbackpacks-1.16.5-3.15.20.755.jar
+supertools-1.16.5-4.5.jar | https://edge.forgecdn.net/files/3366/877/supertools-1.16.5-4.5.jar
+u_team_core-forge-1.16.5-3.2.1.378.jar | https://edge.forgecdn.net/files/6548/201/u_team_core-forge-1.16.5-3.2.1.378.jar
+vehicle-mod-0.45.2-1.16.3.jar | https://edge.forgecdn.net/files/3103/940/vehicle-mod-0.45.2-1.16.3.jar
+voicechat-forge-1.16.5-2.6.28.jar | https://cdn.modrinth.com/data/9eGKb6K1/versions/PJk5lrey/voicechat-forge-1.16.5-2.6.28.jar
+Waystones_1.16.5-7.6.4.jar | https://cdn.modrinth.com/data/LOpKHB2A/versions/vUV2WTLr/Waystones_1.16.5-7.6.4.jar
+xaerolib-forge-1.16.5-1.7.3.jar | https://cdn.modrinth.com/data/ZaQIxZKn/versions/EzhXlKLk/xaerolib-forge-1.16.5-1.7.3.jar
+xaerominimap-forge-1.16.5-26.6.0.jar | https://cdn.modrinth.com/data/1bokaNcj/versions/VLhkjJMS/xaerominimap-forge-1.16.5-26.6.0.jar
+xlfoodmod-1.16.4-1.2.0.jar | https://edge.forgecdn.net/files/3232/224/xlfoodmod-1.16.4-1.2.0.jar
+tl_skin_cape_forge_1.15.2_1.16.5-1.39.jar | TLAUNCHER
