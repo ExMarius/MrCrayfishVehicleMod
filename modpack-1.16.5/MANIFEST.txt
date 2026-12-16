@@ -1,0 +1,23 @@
+# Manifest pachet moduri 1.16.5 (generat automat)
+Butchersdelight Beta 1.16 1.1.2.jar | 716581 B | daba4eec12d7b2014f7dc8d40835a2711bd92903
+DoggyTalents-1.16.5-2.1.15.jar | 1144133 B | 351f9b882c0da908225867848c7ad51afd376d47
+GoodOlCurrency-Beta-0.0.1.jar | 112052 B | b8c19c9098cd0eb2b60a8eff3bef8f265a424b33
+Roleplay+_1.16.5_1.0.5.jar | 8542373 B | b9585072277f4155603e0cca29a42288460b0b68
+Waystones_1.16.5-7.6.4.jar | 375934 B | 986457447ebc040939214d5d59efb5529e3f9648
+[1.16.5] SecurityCraft v1.10.1.jar | 4130566 B | 13ae6b96c203da843d893f8f237f2a78080efbd0
+biggerstacks-1.16.5-2026.02.24.jar | 810022 B | a63f9e9760b45632f528383135f06fc5a5248ff6
+carryon-1.16.5-1.15.6.24.jar | 321769 B | f6abb530be1cd5eaa1daf3c23a364992032bcafb
+cfm-7.0.0pre22-1.16.3.jar | 2033912 B | 565ec70fe30e3cd711e2b841de3265f176897283
+cgm-1.2.6-1.16.5.jar | 1607217 B | fd68ddfceb38361124a39c4d59b08cbb4eb7b78d
+cloth-config-4.17.132-forge.jar | 1465189 B | 4bff01e12befa4f8df52912a2c7e8dec254e00ed
+gravestone-1.16.5-1.0.7.jar | 234509 B | adb3e1f6755c12d479e2a25d7ccd21b827814467
+jei-1.16.5-7.8.1.1018.jar | 820970 B | 5fa7d951a28e3f81ea2a0faec35669f50345a544
+obfuscate-0.6.3-1.16.5.jar | 142536 B | a06fc70c114fcf2dbdab8d9144e0e6d6df5bd424
+sophisticatedbackpacks-1.16.5-3.15.20.755.jar | 1485777 B | 2f924825f8abf4067e9c9f157874778a0ba825a6
+supertools-1.16.5-4.5.jar | 48451 B | 8a90fe1655af0c651d55dd6d190b278fe2bf9660
+u_team_core-forge-1.16.5-3.2.1.378.jar | 407047 B | dcd56aa2a0ef33eacc3f670718df24bd03251adf
+vehicle-mod-0.45.2-1.16.3.jar | 3397300 B | 30275bfea9681d3ef046d25b77b1dd73429cf965
+voicechat-forge-1.16.5-2.6.28.jar | 4939142 B | 813439b06ec70cbc2732ce594cfb5b9de454a9e6
+xaerolib-forge-1.16.5-1.7.3.jar | 546977 B | 1ca9cf01b38b27c09abb6e81d611372cc90328dc
+xaerominimap-forge-1.16.5-26.6.0.jar | 1609735 B | 396b19cdc186fb90c8251484b334f757edcd39a6
+xlfoodmod-1.16.4-1.2.0.jar | 475766 B | 7cd2e2feab028f2f98971c7ae1325c5e6653d0bd
