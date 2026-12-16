@@ -28,6 +28,14 @@ PAT = {
     "fluid_item": b"FLUID_HANDLER_ITEM_CAPABILITY",
     "energy": b"CapabilityEnergy",
     "itemhandler": b"CAPABILITY",
+    "caps_serializable": b"ICapabilitySerializable",
+    "forgecaps": b"ForgeCaps",
+    "item_toss": b"ItemTossEvent",
+    "item_pickup_ev": b"EntityItemPickupEvent",
+    "item_entity": b"net/minecraft/entity/item/ItemEntity",
+    "settag": b"setTag",
+    "getorcreatetag": b"getOrCreateTag",
+    "getshare": b"getShareTag",
 }
 # semnătura generică: AttachCapabilitiesEvent<Lnet/minecraft/item/ItemStack;>;
 GENERIC = re.compile(rb"AttachCapabilitiesEvent<L?([A-Za-z0-9_/$]+);?>?")
@@ -44,6 +52,11 @@ def scan_jar(path: Path):
         "bs_classes": [],
         "mixins": [],
         "classes_total": 0,
+        "caps_serializable": [],
+        "forgecaps": [],
+        "pickup_handlers": [],
+        "item_mutators": [],
+        "share_tag": [],
     }
     try:
         zf = zipfile.ZipFile(path)
@@ -91,6 +104,17 @@ def scan_jar(path: Path):
             res["sb_classes"].append(short)
         if PAT["bs"] in b:
             res["bs_classes"].append(short)
+        if PAT["caps_serializable"] in b:
+            res["caps_serializable"].append(short)
+        if PAT["forgecaps"] in b:
+            res["forgecaps"].append(short)
+        has_item_entity = PAT["item_entity"] in b
+        if PAT["item_toss"] in b or PAT["item_pickup_ev"] in b or (has_item_entity and PAT["item_pickup_ev"] in b):
+            res["pickup_handlers"].append(short)
+        if has_item_entity and b"ItemStack" in b and (PAT["settag"] in b or PAT["getorcreatetag"] in b):
+            res["item_mutators"].append(short)
+        if PAT["getshare"] in b:
+            res["share_tag"].append(short)
     zf.close()
     return res
 
@@ -109,8 +133,10 @@ def main() -> int:
     print("# Pentru fiecare jar: capabilitati pe ItemStack, mixin-uri, referinte la Sophisticated Backpacks")
     print()
     suspecti_itemcap = []
+    scan_cache = {}
     for jar in jars:
         r = scan_jar(jar)
+        scan_cache[jar.name] = r
         print("=" * 78)
         print(jar.name)
         print("  clase scanate: %d" % r["classes_total"])
@@ -142,6 +168,26 @@ def main() -> int:
             print("  referinte la biggerstacks:")
             for c in sorted(r["bs_classes"])[:20]:
                 print("      >", c)
+        if r["caps_serializable"]:
+            print("  clase care implementeaza ICapabilitySerializable (capabilitati care SE SALVEAZA in NBT/ForgeCaps):")
+            for c in sorted(r["caps_serializable"]):
+                print("      *", c)
+        if r["forgecaps"]:
+            print("  referinte la ForgeCaps:")
+            for c in sorted(r["forgecaps"]):
+                print("      >", c)
+        if r["pickup_handlers"]:
+            print("  clase care asculta evenimente de item aruncat/ridicat:")
+            for c in sorted(r["pickup_handlers"]):
+                print("      -", c)
+        if r["item_mutators"]:
+            print("  clase care ating ItemEntity + modifica tag-ul ItemStack (posibil sa puna NBT pe iteme cazute):")
+            for c in sorted(r["item_mutators"]):
+                print("      -", c)
+        if r["share_tag"]:
+            print("  clase cu getShareTag (modifica ce NBT se trimite clientului):")
+            for c in sorted(r["share_tag"]):
+                print("      -", c)
         if r["mixins"]:
             for cfg, mix, cli, srv in r["mixins"]:
                 tot = mix + cli + srv
@@ -157,11 +203,41 @@ def main() -> int:
         print()
 
     print("=" * 78)
-    print("# REZUMAT: moduri cu clasa ce refera AttachCapabilitiesEvent + ItemStack")
+    print("# REZUMAT 1: moduri cu clasa ce refera AttachCapabilitiesEvent + ItemStack")
     if suspecti_itemcap:
         for name, cls in suspecti_itemcap:
             print("  *", name, "->", ", ".join(sorted(cls)))
     else:
+        print("  (niciunul)")
+
+    print()
+    print("# REZUMAT 2: moduri cu capabilitati SERIALIZABILE pe itemi (ICapabilitySerializable / ForgeCaps)")
+    found = False
+    for jar in jars:
+        r = scan_cache[jar.name]
+        if r["caps_serializable"] or r["forgecaps"]:
+            found = True
+            print("  *", jar.name)
+            for c in sorted(r["caps_serializable"]):
+                print("      ICapabilitySerializable:", c)
+            for c in sorted(r["forgecaps"]):
+                print("      ForgeCaps:", c)
+    if not found:
+        print("  (niciunul)")
+
+    print()
+    print("# REZUMAT 3: moduri care ating iteme cazute (ItemEntity) sau evenimente de pickup")
+    found = False
+    for jar in jars:
+        r = scan_cache[jar.name]
+        if r["item_mutators"] or r["pickup_handlers"]:
+            found = True
+            print("  *", jar.name)
+            for c in sorted(r["item_mutators"]):
+                print("      ItemEntity+tag:", c)
+            for c in sorted(r["pickup_handlers"]):
+                print("      pickup event:", c)
+    if not found:
         print("  (niciunul)")
     return 0
 
