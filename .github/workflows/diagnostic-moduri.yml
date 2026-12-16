@@ -1,0 +1,46 @@
+name: Diagnostic moduri 1.16.5 (capabilitati pe ItemStack)
+
+# Descarca modurile din modpack-1.16.5/moduri.txt, ruleaza diagnostic.py si
+# salveaza raportul in modpack-1.16.5/DIAGNOSTIC.txt (commit automat pe branch).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "modpack-1.16.5/diagnostic.py"
+      - ".github/workflows/diagnostic-moduri.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descarc modurile
+        run: python3 modpack-1.16.5/descarca.py modpack-1.16.5/moduri.txt modpack-1.16.5/mods
+
+      - name: Rulez diagnosticul
+        run: python3 modpack-1.16.5/diagnostic.py modpack-1.16.5/mods > modpack-1.16.5/DIAGNOSTIC.txt
+
+      - name: Afisez raportul in log
+        run: cat modpack-1.16.5/DIAGNOSTIC.txt
+
+      - name: Salvez raportul in repo
+        run: |
+          set +e
+          git config user.name "arena-bot"
+          git config user.email "bot@arena.local"
+          git add -f modpack-1.16.5/DIAGNOSTIC.txt
+          git commit -m "Diagnostic moduri 1.16.5 (automat)" || true
+          git pull --rebase -q || true
+          git push || true
+          exit 0
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-moduri
+          path: modpack-1.16.5/DIAGNOSTIC.txt
